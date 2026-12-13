@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{% assign topic = site.data.sections[page.section] %}
+{% assign entries = site.posts | where: "section", page.section %}
+<div class="wrap columns inner">
+  <section>
+    <header class="page-title">
+      <h1>{{ page.title | escape }}</h1>
+      <p>{{ topic.description }}</p>
+    </header>
+    <h2 class="subheading">Posts <span>{{ entries.size }}</span></h2>
+    {% include posts.html items=entries %}
+    {{ content }}
+  </section>
+  {% include aside.html %}
+</div>

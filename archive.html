@@ -1,0 +1,25 @@
+---
+layout: default
+title: All Posts
+permalink: /archive/
+---
+<div class="wrap inner archive">
+  <header class="page-title">
+    <h1>All Posts</h1>
+    <div class="filters">
+      <label>주제 <select id="section">
+        <option value="">모든 주제</option>
+        {% for s in site.data.sections %}<option value="{{ s[0] }}">{{ s[1].name | escape }}</option>{% endfor %}
+      </select></label>
+      <label>태그 <select id="tag">
+        <option value="">모든 태그</option>
+        {% assign tags = site.tags | sort %}
+        {% for tag in tags %}<option value="{{ tag[0] | escape }}">{{ tag[0] | escape }}</option>{% endfor %}
+      </select></label>
+      <a href="{{ '/archive/' | relative_url }}">초기화</a>
+      <span role="status" id="count"></span>
+    </div>
+  </header>
+  {% include posts.html items=site.posts %}
+  <p hidden id="empty">이 조건에 맞는 글이 없습니다. <a href="{{ '/archive/' | relative_url }}">모든 글 보기</a></p>
+</div>

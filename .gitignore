@@ -1,9 +1,10 @@
-# Jekyll
 _site/
-.sass-cache
-.jekyll-cache
+.sass-cache/
+.jekyll-cache/
 .jekyll-metadata
-.bundle
+.bundle/
 *.gem
 Gemfile.lock
-vendor
+vendor/
+.DS_Store
+.preview/

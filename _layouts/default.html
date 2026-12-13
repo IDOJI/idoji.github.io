@@ -1,18 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        {% include head.html %}
-        <link rel="stylesheet" href="{{ '/assets/css/404.css' | prepend: site.baseurl }}">
-    </head>
-    <body>
-        <div class="blank-page">
-        <a href="{{ '/' | prepend: site.baseurl }}" class="go-home">↩️ GO HOME</a>
-        <div class="not-found-msg">
-            <h1 class="sour-face">`Φ ⌒ `Φ ?</h1>
-            <p style="font-size:1.75rem; color:#fa4251;">404: Page not found</p>
-            <p style="font-size:1.25rem;">D-Data breach...? &nbsp&nbsp No such thing allowed!</p>
-        </div>
-        </div>
-    </body>
-    <script src="{{ '/assets/js/404.js' | prepend: site.baseurl }}"></script>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/mark.svg' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/Newsreader.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  {% include header.html %}
+  <main id="main">{{ content }}</main>
+  <footer class="wrap site-foot">
+    <span>© {{ site.time | date: "%Y" }} {{ site.author }}</span>
+    <a href="{{ '/archive/' | relative_url }}">전체 글</a>
+    {% include social.html %}
+  </footer>
+  {% include search.html %}
+</body>
 </html>

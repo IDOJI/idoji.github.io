@@ -1,0 +1,33 @@
+#!/bin/sh
+# Build with a project-local bundle. On macOS, fall back to Homebrew's
+# portable Ruby only if the default Ruby is missing or too old.
+set -eu
+cd "$(dirname "$0")/.."
+if ! ruby -e 'exit RUBY_VERSION.to_i >= 3' 2>/dev/null; then
+  for prefix in /opt/homebrew /usr/local; do
+    for bin in "$prefix/opt/ruby/bin" "$prefix/Library/Homebrew/vendor/portable-ruby/current/bin"; do
+      if [ -x "$bin/ruby" ]; then
+        PATH="$bin:$PATH"
+        export PATH
+        break 2
+      fi
+    done
+  done
+fi
+export BUNDLE_PATH="$PWD/vendor/bundle"
+export BUNDLE_APP_CONFIG="$PWD/.bundle"
+export BUNDLE_USER_HOME="$PWD/.bundle/user"
+
+case "${1:-preview}" in
+  install) exec bundle install ;;
+  build) JEKYLL_ENV=production bundle exec jekyll build --strict_front_matter ;;
+  check)
+    "$0" build
+    python3 scripts/check.py
+    ;;
+  preview)
+    "$0" build
+    exec python3 -m http.server "${PORT:-4183}" --bind 127.0.0.1 --directory _site
+    ;;
+  *) echo 'Usage: scripts/blog [install|build|check|preview]' >&2; exit 2 ;;
+esac

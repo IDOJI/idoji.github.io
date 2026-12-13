@@ -1,0 +1,20 @@
+biostatistics:
+  name: Biostatistics
+  description: 생물통계의 개념을 임상시험 자료와 작은 계산 예제로 풀어 봅니다.
+  cover: survival.svg
+research:
+  name: Research
+  description: 뇌영상과 유전 자료를 다루는 공개 연구 프로젝트와 함께 읽은 논문을 소개합니다.
+  cover: brain.webp
+programming:
+  name: Programming
+  description: R, SAS, Python으로 데이터를 다루며 자주 만나는 문제를 코드로 정리합니다.
+  cover: code.webp
+ai-agents:
+  name: AI & Agents
+  description: 논문을 읽고 연구 자료를 정리할 때 LLM과 에이전트를 활용하는 방법을 기록합니다.
+  cover: agent.webp
+personal:
+  name: Personal
+  description: 공부와 진로에 대한 생각, 그리고 오래 좋아하는 것들.
+  cover: books.webp

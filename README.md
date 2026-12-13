@@ -1,139 +1,54 @@
-[![CI](https://img.shields.io/badge/Github%20Pages-passing-gold.svg?logo=github)](ci)
-[![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg)](https://opensource.org/licenses/MIT)
-[![Jekyll](https://img.shields.io/badge/jekyll-%3E%3D%204.3.2-green.svg)](https://jekyllrb.com/)
-[![Jekyll](https://img.shields.io/badge/gem%20version-3.2.33-blue.svg)](gem)
-<a href="https://jekyll-themes.com/byanko55/jekyll-theme-satellite">
-  <img
-    src="https://img.shields.io/badge/featured%20on-JT-red.svg"
-    height="20"
-    alt="Jekyll Themes Shield"
-  />
-</a>
+# Ido’s Academic Blog
 
-# Satellite🛰️ - Jekyll blog theme
-An emotional and adorable blog theme powered by ***Jekyll***. 
+[idoji.github.io](https://idoji.github.io/)의 Jekyll 소스입니다. 한국어 글, 공개 연구 프로젝트, 개인 관심사를 한곳에 모았습니다.
 
-Live demo is available [here](https://byanko55.github.io)
+## 로컬 미리보기
 
-![Demo Page](https://i.ibb.co/h1QF06V/demo.webp)
+Ruby 3 이상과 Bundler, Python 3가 필요합니다. 이 Mac에서는 시스템 Ruby가 오래된 경우 설치된 Homebrew Ruby를 찾아 사용합니다. 이 저장소의 의존성은 `vendor/bundle`에 설치합니다.
 
-### Light Mode
-![Demo Page-light](https://i.ibb.co/DtDPCpR/white.webp)
-
-### Dark Mode
-![Demo Page-dark](https://i.ibb.co/BjsrWg2/dark.webp)
-
-### Fresh and Attractive Design
-<p>
-<img src="https://i.ibb.co/4NwrTyj/image-2.webp" height="400px" align="center"/>
-<img src="https://i.ibb.co/WvyBzkL/Animation.gif" height="400px" align="center"/>
-</p>
-
-<br></br>
-
-## Features
-
-* Comment System using *giscus*
-* Copy contents of Code Block
-* Dark/Light Theme
-* Google Analytics
-* Hierarchical Categorization
-* Mobile friendly design
-* Related Posts
-* RSS/Sitemap support
-* Search Post by Title or Tags
-* Syntax Highlighter (*highlight.js*)
-* Table of Contents
-* Visitor Counter (*goatcounter*)
-
-
-## Installation
-
-There are two ways to setup this theme:
-<br></br>
-
-### Method 1: Build from source (Recommended)
-Fork [this repository](https://github.com/byanko55/jekyll-theme-satellite) or download the [source](https://github.com/byanko55/jekyll-theme-satellite/releases) as a zip. 
-
-If you use as destination a repository named USERNAME.github.io, then your url will be https://USERNAME.github.io/.
-
-Otherwise (let's say `myblog`), you need to edit the '*baseurl*' parameter in `_config.yml`. In this case, the root page will be served to "https://USERNAME.github.io/myblog/".
-
-```yml
-# set baseurl as "/<repo-name>". ex) baseurl: /myblog
-baseurl: /myblog
-```
-<br></br>
-
-
-### Method 2: Utilize Gem package
-Create a clean site directory (Follow the **Instruction 1~4** described [here](https://jekyllrb.com/docs/)).
-
-The following materials are redundant, so remove them.
-* index.markdown
-* about.markdown
-<br></br>
-
-Then, add this line to your Jekyll site's `Gemfile`:
-
-```bash
-gem "jekyll-theme-satellite"
+```sh
+./scripts/blog install
+./scripts/blog check
+./scripts/blog preview
 ```
 
-You need to replace the initial `_config.yml` file with the [prepared one](https://github.com/byanko55/jekyll-theme-satellite/blob/master/docs/_config.yml).
-<br></br>
+이미 설치했다면 마지막 명령만으로 다시 빌드하고 [로컬 미리보기](http://127.0.0.1:4183/)를 시작합니다. 같은 포트가 사용 중이면 `PORT=4184 ./scripts/blog preview`처럼 바꿀 수 있습니다. 서버가 실행 중일 때는 다른 터미널에서 `./scripts/blog build`를 실행하고 브라우저를 새로 고치면 수정 내용이 보입니다.
 
-### Modify your site setting
+`./scripts/blog check`는 프로덕션 빌드 후 내부 링크와 앵커, 검색 색인, Atom 피드, 사이트맵, 기존 추적 코드와 외부 리소스 참조를 검사합니다. 실제 공개 배포나 GitHub 설정 변경은 수행하지 않습니다. Jekyll과 플러그인은 [GitHub Pages 지원 버전](https://pages.github.com/versions/)에 맞춰 구성했습니다.
 
-Now fill in the **site variable** such as blog name, profile image, and social accounts in `_config.yml`.
+## 글 쓰기
 
-```yml
-title: Example.com
-description: "Satellite - jekyll blog theme"
-logo_img: "/assets/img/favicon.webp"
-profile_img: "/assets/img/profile.jpg"
+`_posts/YYYY-MM-DD-short-title.md`에 아래와 같이 작성합니다. 글 주소는 기본적으로 `/notes/short-title/`입니다. 주제별 기본 삽화가 사용되며 개별 표지는 `assets/img/`에 저장하고 `cover`에 파일명만 적습니다.
 
-# Social Links
-email: example@gmail.com
-github_username: github
-twitter_username: twitter
-instagram_username: instagram
-linkedin_username: linkedin
-facebook_username: facebook
+```yaml
+---
+title: 분석 노트 제목
+description: 글 목록과 검색 결과에 사용할 짧은 설명
+section: research
+tags: [ADNI, fMRI]
+---
 ```
 
+| 주제 | section |
+| --- | --- |
+| Biostatistics | biostatistics |
+| Research | research |
+| Programming | programming |
+| AI & Agents | ai-agents |
+| Personal | personal |
 
-### Run site locally
+홈에는 최근 글 5편이 표시됩니다. 전체 글은 `/archive/`에 모이며, 검색창은 돋보기 또는 `/` 키로 열 수 있습니다. 검색어는 브라우저 안에서만 처리합니다. 다크 모드는 브라우저의 로컬 저장소에만 기록됩니다.
 
-From the site root directory, install the dependencies:
+기존 글 [데이터 사이언스를 계속 공부해야 할까](_posts/2024-09-17-data-science.md)는 2024년 본문과 URL을 보존했습니다. 이전 테마 예제와 사용 설명서는 원본 커밋 `dfcc1bd`에서 확인할 수 있습니다.
 
-```
-bundle install
-```
+## 소개와 개인 영역
 
+- [About Me](about.html)의 연구 관심사는 [공개 프로필](https://github.com/IDOJI/IDOJI)에서 확인했습니다. 공개 이력은 [프로필 데이터](_data/profile.yml)에 작성합니다. 빈 목록은 자동으로 숨깁니다.
+- `education`, `experience`, `publications`에는 각각 `period`, `title`, `detail`, 선택적 `url` 필드를 가진 항목을 추가합니다. 본인 논문과 읽은 논문은 구분합니다.
+- [Research](research.html)에서 공개 프로젝트와 읽은 논문을 편집합니다. 예제는 가상 자료를 사용하며 연구 참여자의 원자료나 식별자를 포함하지 않습니다.
+- [캐릭터 목록](_data/characters.yml)의 첫 항목이 홈과 Personal에 표시됩니다. 상세 페이지는 모든 항목을 순서대로 보여 줍니다.
+- 공식 캐릭터 소개는 [TV 애니메이션 주술회전](https://jujutsukaisen.jp/character/index_2nd.php)에서 확인할 수 있습니다. 삽화는 비공식 팬아트이며 생성 기록은 [삽화 문서](docs/illustrations.md)에 있습니다.
 
-Start a Jekyll service.
+## 출처와 라이선스
 
-```
-bundle exec jekyll serve
-```
-
-Now open [http://localhost:4000](http://localhost:4000) in your browser.
-<br></br>
-
-## Customizing
-
-You can find useful manuals for customizing your site from the below table:
-
-|||
-|---|---|
-|Posting guidelines|[link](https://github.com/byanko55/jekyll-theme-satellite/blob/master/docs/Posting%20Guide.md)|
-|Enabling ***comment system***|[link](https://github.com/byanko55/jekyll-theme-satellite/blob/master/docs/Comment%20System.md)|
-|Enabling ***Visitor counter***|[link](https://github.com/byanko55/jekyll-theme-satellite/blob/master/docs/Visitor%20Counter.md)|
-
-## Contribution
-If you would like to report a bug or request a new feature, please open [an issue](https://github.com/byanko55/jekyll-theme-satellite/issues) We are open to any kind of feedback or collaboration.
-<br></br>
-
-## License
-© 2024 *Yankos*. This theme is available as open source under the terms of the [MIT License](https://opensource.org/license/mit/).
+원본 Satellite 테마의 [MIT 고지](LICENSE)를 유지합니다. 웹폰트는 [Pretendard](assets/fonts/Pretendard-OFL.txt)와 [Newsreader](assets/fonts/Newsreader-OFL.txt)를 자체 호스팅합니다. 페이지에서 외부 댓글, 분석 태그 및 방문자 카운터를 불러오지 않습니다.

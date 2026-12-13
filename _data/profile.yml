@@ -1,0 +1,7 @@
+# 공개할 이력만 추가합니다. 각 항목의 키는 period, title, detail, url입니다.
+education: []
+experience:
+  - title: "Moral Injury Among Diagnostic Radiologists"
+    detail: "워싱턴대학교와의 공동 연구 프로젝트로, 영상의학과 의사의 도덕적 손상에 관한 분석 결과를 정리했습니다."
+    url: "https://github.com/IDOJI/Moral-Injury-Among-Diagnostic-Radiologists"
+publications: []

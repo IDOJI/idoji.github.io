@@ -1,0 +1,23 @@
+---
+layout: null
+sitemap: false
+---
+[
+  {% for post in site.posts %}
+    {
+      "name": {{ post.title | jsonify }},
+      "section": {{ site.data.sections[post.section].name | jsonify }},
+      "text": {{ post.content | strip_html | strip_newlines | append: ' ' | append: post.description | append: ' ' | append: post.tags | jsonify }},
+      "url": {{ post.url | relative_url | jsonify }}
+    },
+  {% endfor %}
+  {% for who in site.data.characters %}
+    {
+      "name": {{ who.name | append: ' · ' | append: who.ko | jsonify }},
+      "section": "Favorite Characters",
+      "text": {{ who.ja | append: who.series | append: who.series_ko | append: who.series_ja | jsonify }},
+      "url": {{ '/favorite-characters/#' | append: who.id | relative_url | jsonify }}
+    },
+  {% endfor %}
+  {"name":{{ 'About Me · ' | append: site.author | jsonify }}, "section":"IDOJI", "text":"자기소개 학력 경력 프로필", "url":{{ '/about/' | relative_url | jsonify }}}
+]

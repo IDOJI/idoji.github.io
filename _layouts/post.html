@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{% assign topic = site.data.sections[page.section] %}
+<article class="reading inner wrap">
+  <header class="page-title">
+    <div class="meta">
+      <a href="{{ '/' | append: page.section | append: '/' | relative_url }}">{{ topic.name | escape }}</a>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y. %m. %d" }}</time>
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    <p>{{ page.description | escape }}</p>
+  </header>
+  <div class="prose">{{ content }}</div>
+  <div class="tags">
+    {% for tag in page.tags %}<a href="{{ '/archive/' | relative_url }}?tag={{ tag | url_encode }}"># {{ tag | escape }}</a>{% endfor %}
+  </div>
+  <nav class="post-nav" aria-label="다른 글">
+    <a href="{{ '/archive/' | relative_url }}">전체 글 보기 {% include icon.html name="arrow" %}</a>
+    {% assign other = page.previous | default: page.next %}
+    {% if other %}<a href="{{ other.url | relative_url }}">{{ other.title | escape }} {% include icon.html name="arrow" %}</a>{% endif %}
+  </nav>
+</article>

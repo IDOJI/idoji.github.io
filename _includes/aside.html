@@ -1,0 +1,25 @@
+<aside>
+  <section>
+    {% if page.url == '/' or page.section == 'personal' %}
+      <h2 class="aside-title"><a href="{{ '/favorite-characters/' | relative_url }}">Favorite Characters {% include icon.html name="star" %}</a></h2>
+      {% include character-card.html %}
+    {% else %}
+      <h2 class="aside-title">Topics</h2>
+      <ul class="topics">
+        {% for topic in site.data.sections %}
+          {% assign entries = site.posts | where: "section", topic[0] %}
+          <li><a href="{{ '/' | append: topic[0] | append: '/' | relative_url }}"{% if page.section == topic[0] %} aria-current="page"{% endif %}>{{ topic[1].name | escape }}<span>{{ entries.size }}</span></a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+  <section>
+    <h2 class="aside-title">Tags</h2>
+    <div class="tags">
+      {% assign tags = site.tags | sort %}
+      {% for tag in tags %}
+        <a href="{{ '/archive/' | relative_url }}?tag={{ tag[0] | url_encode }}"># {{ tag[0] | escape }}</a>
+      {% endfor %}
+    </div>
+  </section>
+</aside>

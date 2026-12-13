@@ -1,0 +1,14 @@
+<div class="post-list">
+  {% for item in include.items %}
+    {% assign topic = site.data.sections[item.section] %}
+    {% assign cover = item.cover | default: topic.cover %}
+    <article class="row" data-section="{{ item.section }}" data-tags="{{ item.tags | jsonify | escape }}">
+      <div class="thumb"><img src="{{ '/assets/img/' | append: cover | relative_url }}" width="180" height="120" alt=""{% if forloop.index > 2 %} loading="lazy"{% endif %}></div>
+      <div>
+        <div class="meta"><span>{{ topic.name | escape }}</span><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%Y. %m. %d" }}</time></div>
+        <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
+        <p>{{ item.description | escape }}</p>
+      </div>
+    </article>
+  {% endfor %}
+</div>
