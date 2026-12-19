@@ -9,8 +9,11 @@
         {% if entry[0] == 'personal' %}<div class="personal-nav">{% endif %}
         <a href="{{ section_path | relative_url }}"{% if page.url == section_path %} aria-current="page"{% elsif page.section == entry[0] %} aria-current="location"{% endif %}>{{ entry[1].name | escape }}</a>
         {% if entry[0] == 'personal' %}
-          <button id="more" class="icon-btn" aria-label="Personal 하위 메뉴" aria-controls="favorites-menu" aria-expanded="false">{% include icon.html name="down" %}</button>
-          <a id="favorites-menu" href="{{ '/favorite-characters/' | relative_url }}"{% if page.url == '/favorite-characters/' %} aria-current="page"{% endif %}>Favorite Characters</a>
+          <button id="more" class="icon-btn" aria-label="Personal 하위 메뉴" aria-controls="personal-menu" aria-expanded="false">{% include icon.html name="down" %}</button>
+          <div id="personal-menu">
+            <a href="{{ '/otaku/' | relative_url }}"{% if page.url contains '/otaku' %} aria-current="page"{% endif %}>Otaku</a>
+            <a href="{{ '/otaku/#character' | relative_url }}">Character</a>
+          </div>
         </div>
         {% endif %}
       {% endfor %}

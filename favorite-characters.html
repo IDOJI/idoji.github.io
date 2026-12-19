@@ -2,12 +2,15 @@
 layout: default
 title: Favorite Characters
 section: personal
-permalink: /favorite-characters/
+permalink: /otaku/
 description: 주술회전의 후시구로 토우지 등 좋아하는 애니메이션 캐릭터를 기록합니다.
 image: /assets/img/toji.webp
 ---
 <div class="wrap inner favorites">
-  <header class="page-title"><a class="back" href="{{ '/personal/' | relative_url }}">Personal</a><h1>Favorite Characters</h1></header>
+  <header class="page-title"><a class="back" href="{{ '/personal/' | relative_url }}">Personal</a><h1>Otaku</h1>
+    <nav class="otaku-tabs" aria-label="Otaku 탭"><a href="#character" aria-current="page">Character</a></nav>
+  </header>
+  <section id="character" aria-labelledby="character-title"><h2 id="character-title" class="visually-hidden">Character</h2>
   {% for who in site.data.characters %}
     <article id="{{ who.id }}" class="feature">
       <img src="{{ '/assets/img/' | append: who.portrait | relative_url }}" alt="{{ who.ko }} 비공식 팬아트" width="1320" height="880">
@@ -21,5 +24,6 @@ image: /assets/img/toji.webp
       </div>
     </article>
   {% endfor %}
+  </section>
   <p class="credit">비공식 팬아트 · 원작 『주술회전』 아쿠타미 게게</p>
 </div>

@@ -14,13 +14,17 @@ const dialog = byId('search');
 const menu = byId('menu');
 const more = byId('more');
 function expanded(button) {
+  if (!button) return false;
   return button.getAttribute('aria-expanded') === 'true';
 }
 function setExpanded(button, state) {
+  if (!button) return;
   button.setAttribute('aria-expanded', state);
-  byId(button.getAttribute('aria-controls')).classList.toggle('open', state);
+  const target = byId(button.getAttribute('aria-controls'));
+  if (target) target.classList.toggle('open', state);
 }
 for (const button of [menu, more]) {
+  if (!button) continue;
   button.addEventListener('click', event => {
     setExpanded(button, !expanded(button));
     if (button === menu && expanded(menu) && event.detail === 0) {
@@ -30,7 +34,7 @@ for (const button of [menu, more]) {
 }
 function closeOutside(event) {
   if (!event.target.closest('.personal-nav')) setExpanded(more, false);
-  if (!event.target.closest('#menu, #nav')) setExpanded(menu, false);
+  if (menu && !event.target.closest('#menu, #nav')) setExpanded(menu, false);
 }
 window.matchMedia('(max-width: 1010px)').addEventListener('change', () => {
   setExpanded(menu, false);

@@ -63,7 +63,7 @@ for page in site.rglob("*"):
             if key in content:
                 problems.append(f"{page}: {key}")
 
-for section in ("about", "biostatistics", "research", "programming", "ai-agents", "personal", "favorite-characters", "archive"):
+for section in ("about", "biostatistics", "research", "programming", "ai-agents", "personal", "otaku", "archive"):
     links.add(f"{origin}/{section}/")
 index = json.loads((site / "search.json").read_text())
 for item in index:

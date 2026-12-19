@@ -1,7 +1,7 @@
 <aside>
   <section>
     {% if page.url == '/' or page.section == 'personal' %}
-      <h2 class="aside-title"><a href="{{ '/favorite-characters/' | relative_url }}">Favorite Characters {% include icon.html name="star" %}</a></h2>
+      <h2 class="aside-title"><a href="{{ '/otaku/#character' | relative_url }}">Favorite Characters {% include icon.html name="star" %}</a></h2>
       {% include character-card.html %}
     {% else %}
       <h2 class="aside-title">Topics</h2>
