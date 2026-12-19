@@ -16,7 +16,7 @@ sitemap: false
       "name": {{ who.name | append: ' · ' | append: who.ko | jsonify }},
       "section": "Favorite Characters",
       "text": {{ who.ja | append: who.series | append: who.series_ko | append: who.series_ja | jsonify }},
-      "url": {{ '/favorite-characters/#' | append: who.id | relative_url | jsonify }}
+      "url": {{ '/otaku/#character' | relative_url | jsonify }}
     },
   {% endfor %}
   {"name":{{ 'About Me · ' | append: site.author | jsonify }}, "section":"IDOJI", "text":"자기소개 학력 경력 프로필", "url":{{ '/about/' | relative_url | jsonify }}}
